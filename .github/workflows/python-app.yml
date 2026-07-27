@@ -38,6 +38,7 @@ jobs:
     needs: build
 
     steps:
+      - run: pwd && ls -al
       - uses: actions/checkout@v4
       - name: Set up Python 3.12
         uses: actions/setup-python@v3
@@ -47,6 +48,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+      - run: pwd && ls -al
       - name: Run tests
         working-directory: python
         run: |
